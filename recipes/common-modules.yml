@@ -54,8 +54,6 @@ modules:
         - gstreamer1-plugin-libav
         - gstreamer1-plugins-bad-free-extras
         - gstreamer1-plugins-ugly
-        - intel-media-driver # for Intel GPUs
-        - mesa-va-drivers-freeworld # for AMD GPUs
     replace:
       - from-repo: negativo17
         allow-erasing: true
