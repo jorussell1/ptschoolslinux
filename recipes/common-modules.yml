@@ -1,6 +1,5 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
-
 modules:
   - type: os-release
     properties:
@@ -13,12 +12,14 @@ modules:
         destination: /usr/share/backgrounds/
   - type: dnf
     repos:
+      nonfree: negativo17
       files:
-        - https://yum.voxpupuli.org/repo_files/openvox8-release-fedora42.repo
+        - https://yum.voxpupuli.org/repo_files/openvox8-release-fedora44.repo
       keys: 
         - https://yum.voxpupuli.org/GPG-KEY-openvox.pub
       copr:
         - atim/starship
+        - ublue-os/packages
       cleanup:
         true
     install:
@@ -45,6 +46,53 @@ modules:
         - deja-dup
         - autofs
         - evince
+        - ublue-os-udev-rules
+        - ublue-os-just
+        - ublue-os-luks
+        - ublue-os-update-services
+        - gstreamer1-plugin-libav
+        - gstreamer1-plugins-ugly
+        - alsa-firmware
+        - fdk-aac
+        - ffmpeg-libs
+        - ffmpegthumbnailer
+        - flatpak-spawn
+        - grub2-tools-extra
+        - heif-pixbuf-loader
+        - htop
+        - intel-vaapi-driver
+        - libavcodec
+        - libcamera-gstreamer
+        - libcamera-tools
+        - libfdk-aac
+        - libimobiledevice-utils
+        - libratbag-ratbagd
+        - libva-utils
+        - lshw
+        - net-tools
+        - nvtop
+        - openrgb-udev-rules
+        - oversteer-udev
+        - pam-u2f
+        - pam_yubico
+        - pamu2fcfg
+        - pipewire-libs-extra
+        - smartmontools
+        - solaar-udev
+        - squashfs-tools
+        - symlinks
+        - tcpdump
+        - tmux
+        - traceroute
+        - vim
+        - yubikey-manager
+        - NetworkManager-vpnc
+    replace:
+      - from-repo: fedora-multimedia
+        allow-erasing: true
+        packages:
+          - old: ffmpeg-free
+            new: ffmpeg
     optfix:
       - puppetlabs # openvox-agent install to /opt/puppetlabs
     remove:
@@ -53,7 +101,15 @@ modules:
         # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - fedora-flathub-remote
+        - fedora-workstation-repositories
+        - fedora-third-party
 
+  - type: systemd
+    system:
+      enabled:
+        - rpm-ostreed-automatic.timer
+        - flatpak-system-update.timer
   - type: fonts
     fonts: 
       nerd-fonts:

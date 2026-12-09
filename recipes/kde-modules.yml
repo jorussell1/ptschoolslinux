@@ -5,6 +5,12 @@ modules:
     install:
       packages:
         - gwenview
+        - icoutils
+        - kate
+        - ksshaskpass
+    remove:
+      packages:
+        - plasma-discover-rpm-ostree
   - type: files
     files:
       - source: kde

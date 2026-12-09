@@ -5,6 +5,14 @@ modules:
     install:
       packages:
         - gnome-tweaks
+        - adw-gtk3-theme
+        - gvfs-nfs
+        - ibus-unikey
+        - ibus-mozc
+        - NetworkManager-vpnc-gnome
+    remove:
+      packages:
+        - gnome-software-rpm-ostree
   - type: gnome-extensions
     install:
       - Apps Menu
