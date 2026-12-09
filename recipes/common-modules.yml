@@ -50,12 +50,10 @@ modules:
         - ublue-os-just
         - ublue-os-luks
         - ublue-os-update-services
-        - ffmpeg
         - gstreamer1-plugin-libav
-        - gstreamer1-plugins-bad-free-extras
         - gstreamer1-plugins-ugly
     replace:
-      - from-repo: negativo17
+      - from-repo: fedora-multimedia
         allow-erasing: true
         packages:
           - old: ffmpeg-free
