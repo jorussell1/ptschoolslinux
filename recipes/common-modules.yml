@@ -1,6 +1,5 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
-
 modules:
   - type: os-release
     properties:
@@ -13,12 +12,14 @@ modules:
         destination: /usr/share/backgrounds/
   - type: dnf
     repos:
+      nonfree: negativo17
       files:
-        - https://yum.voxpupuli.org/repo_files/openvox8-release-fedora42.repo
+        - https://yum.voxpupuli.org/repo_files/openvox8-release-fedora44.repo
       keys: 
         - https://yum.voxpupuli.org/GPG-KEY-openvox.pub
       copr:
         - atim/starship
+        - ublue-os/packages
       cleanup:
         true
     install:
@@ -45,6 +46,22 @@ modules:
         - deja-dup
         - autofs
         - evince
+        - ublue-os-udev-rules
+        - ublue-os-just
+        - ublue-os-luks
+        - ublue-os-update-services
+        - ffmpeg
+        - gstreamer1-plugin-libav
+        - gstreamer1-plugins-bad-free-extras
+        - gstreamer1-plugins-ugly
+        - intel-media-driver # for Intel GPUs
+        - mesa-va-drivers-freeworld # for AMD GPUs
+    replace:
+      - from-repo: negativo17
+        allow-erasing: true
+        packages:
+          - old: ffmpeg-free
+            new: ffmpeg
     optfix:
       - puppetlabs # openvox-agent install to /opt/puppetlabs
     remove:
