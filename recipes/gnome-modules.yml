@@ -5,6 +5,10 @@ modules:
     install:
       packages:
         - gnome-tweaks
+        - adw-gtk3-theme
+        - gvfs-nfs
+        - ibus-unikey
+        - ibus-mozc
   - type: gnome-extensions
     install:
       - Apps Menu

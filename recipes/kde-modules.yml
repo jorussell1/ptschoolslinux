@@ -5,6 +5,9 @@ modules:
     install:
       packages:
         - gwenview
+        - icoutils
+        - kate
+        - ksshaskpass
   - type: files
     files:
       - source: kde
