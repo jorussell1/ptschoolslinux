@@ -86,6 +86,14 @@ modules:
         - traceroute
         - vim
         - yubikey-manager
+        - cosign
+        - NetworkManager-vpnc
+        - ublue-os-signing
+        - google-noto-sans-balinese-fonts
+        - google-noto-sans-cjk-fonts
+        - google-noto-sans-egyptian
+        - google-noto-sans-javanese
+        - google-noto-sans-sundanes
     replace:
       - from-repo: fedora-multimedia
         allow-erasing: true
@@ -100,6 +108,8 @@ modules:
         # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - fedora-flathub-remote
+        - fedora-workstation-repositories
 
   - type: systemd
     system:
