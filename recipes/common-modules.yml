@@ -86,14 +86,7 @@ modules:
         - traceroute
         - vim
         - yubikey-manager
-        - cosign
         - NetworkManager-vpnc
-        - ublue-os-signing
-        - google-noto-sans-balinese-fonts
-        - google-noto-sans-cjk-fonts
-        - google-noto-sans-egyptian
-        - google-noto-sans-javanese
-        - google-noto-sans-sundanes
     replace:
       - from-repo: fedora-multimedia
         allow-erasing: true
